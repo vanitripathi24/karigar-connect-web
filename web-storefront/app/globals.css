@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+:root {
+  --terracotta: #8b3a0f;
+  --sand: #f4ede4;
+  --charcoal: #1f2430;
+  --ochre: #c9922e;
+  --sage: #6b8e6b;
+  --brick-red: #a6432c;
+}
+
+@theme inline {
+  --color-terracotta: var(--terracotta);
+  --color-sand: var(--sand);
+  --color-charcoal: var(--charcoal);
+  --color-ochre: var(--ochre);
+  --color-sage: var(--sage);
+  --color-brick-red: var(--brick-red);
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+}
+
+body {
+  background: var(--sand);
+  color: var(--charcoal);
+  font-family: var(--font-sans), sans-serif;
+}

@@ -1,0 +1,297 @@
+<!DOCTYPE html><html lang="en" style=""><svg class="inline-defs-container" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></svg><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>KarigarConnect · Splash Screen</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Serif:ital,wght@0,600;0,700;1,400;1,600&amp;family=Yatra+One&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container": "#e9edfe",
+            "surface-dim": "#d5d9ea",
+            "on-primary-fixed-variant": "#7b2f03",
+            "primary-fixed": "#ffdbcd",
+            "background": "#faf9ff",
+            "surface-container-lowest": "#ffffff",
+            "outline-variant": "#dcc1b7",
+            "surface-container-highest": "#dee2f3",
+            "primary-container": "#8b3a0f",
+            "secondary-fixed-dim": "#f9bc55",
+            "tertiary": "#224226",
+            "inverse-primary": "#ffb596",
+            "error": "#ba1a1a",
+            "on-tertiary-container": "#aad0a9",
+            "on-secondary-fixed-variant": "#604100",
+            "surface": "#faf9ff",
+            "surface-tint": "#9a451a",
+            "error-container": "#ffdad6",
+            "secondary-container": "#ffc159",
+            "on-tertiary": "#ffffff",
+            "secondary": "#7f5700",
+            "surface-container-low": "#f1f3ff",
+            "primary-fixed-dim": "#ffb596",
+            "on-primary-fixed": "#360f00",
+            "surface-variant": "#dee2f3",
+            "on-tertiary-fixed-variant": "#2e4e30",
+            "on-secondary-fixed": "#281900",
+            "primary": "#6a2600",
+            "inverse-surface": "#2b303d",
+            "on-secondary-container": "#744f00",
+            "outline": "#89726a",
+            "on-error-container": "#93000a",
+            "surface-container-high": "#e4e8f8",
+            "on-surface": "#161b27",
+            "on-tertiary-fixed": "#012108",
+            "secondary-fixed": "#ffdead",
+            "tertiary-container": "#395a3b",
+            "on-surface-variant": "#55433b",
+            "on-background": "#161b27",
+            "on-primary-container": "#ffb596",
+            "tertiary-fixed": "#c6edc4",
+            "on-secondary": "#ffffff",
+            "on-error": "#ffffff",
+            "inverse-on-surface": "#edf0ff",
+            "tertiary-fixed-dim": "#abd0a9",
+            "surface-bright": "#faf9ff",
+            "on-primary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "1rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Manrope"],
+            "headline-sm": ["Noto Serif"],
+            "headline-md": ["Noto Serif"],
+            "label-md": ["Manrope"],
+            "body-lg": ["Manrope"],
+            "body-md": ["Manrope"],
+            "label-sm": ["Manrope"],
+            "headline-lg": ["Noto Serif"],
+            "stat-numeral": ["Manrope"],
+            "display-hero": ["Noto Serif"]
+          },
+          "fontSize": {
+            "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+            "headline-sm": ["17px", {"lineHeight": "24px", "fontWeight": "600"}],
+            "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+            "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+            "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700"}],
+            "headline-lg": ["26px", {"lineHeight": "34px", "fontWeight": "600"}],
+            "stat-numeral": ["32px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+            "display-hero": ["36px", {"lineHeight": "44px", "fontWeight": "700"}]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      display: inline-block;
+      line-height: 1;
+      text-transform: none;
+      letter-spacing: normal;
+      word-wrap: normal;
+      white-space: nowrap;
+      direction: ltr;
+    }
+
+    @keyframes slowPulseRipple {
+      0% {
+        transform: scale(0.92);
+        opacity: 0.35;
+      }
+      50% {
+        transform: scale(1.1);
+        opacity: 0.12;
+      }
+      100% {
+        transform: scale(0.92);
+        opacity: 0.35;
+      }
+    }
+
+    @keyframes secondaryRipple {
+      0% {
+        transform: scale(1.05);
+        opacity: 0.15;
+      }
+      50% {
+        transform: scale(0.95);
+        opacity: 0.3;
+      }
+      100% {
+        transform: scale(1.05);
+        opacity: 0.15;
+      }
+    }
+
+    @keyframes floatParticle {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+        opacity: 0.45;
+      }
+      50% {
+        transform: translateY(-8px) rotate(8deg);
+        opacity: 0.85;
+      }
+    }
+
+    @keyframes dotCycle {
+      0%, 80%, 100% {
+        opacity: 0.3;
+        transform: scale(0.85);
+      }
+      40% {
+        opacity: 1;
+        transform: scale(1.25);
+      }
+    }
+
+    .animate-ripple-1 {
+      animation: slowPulseRipple 4.5s ease-in-out infinite;
+    }
+
+    .animate-ripple-2 {
+      animation: secondaryRipple 5.2s ease-in-out infinite;
+    }
+
+    .animate-float-1 {
+      animation: floatParticle 3.8s ease-in-out infinite;
+    }
+
+    .animate-float-2 {
+      animation: floatParticle 4.6s ease-in-out infinite 0.7s;
+    }
+
+    .animate-float-3 {
+      animation: floatParticle 3.2s ease-in-out infinite 1.4s;
+    }
+
+    .dot-1 {
+      animation: dotCycle 1.6s infinite 0s ease-in-out;
+    }
+    .dot-2 {
+      animation: dotCycle 1.6s infinite 0.25s ease-in-out;
+    }
+    .dot-3 {
+      animation: dotCycle 1.6s infinite 0.5s ease-in-out;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#FAF7F2] text-on-surface antialiased select-none overflow-hidden flex items-center justify-center min-h-screen">
+<!-- Mobile Portrait Viewport Frame (375px x 812px iPhone spec) -->
+<main class="relative w-full max-w-[375px] h-[812px] bg-gradient-to-b from-[#FAF7F2] via-[#F8F2E9] to-[#F4EDE4] flex flex-col justify-between items-center px-margin py-space-lg overflow-hidden shadow-2xl rounded-[40px] border border-outline-variant/30">
+<!-- Faint Craft Weft & Warp / Diamond Loom Texture Overlay (5% opacity) -->
+<div class="absolute inset-0 pointer-events-none opacity-[0.045] bg-[radial-gradient(#8B3A0F_1px,transparent_1px)] [background-size:16px_16px]"></div>
+<!-- Delicate Geometric Handloom Diamond Motif Lattice Accent -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none opacity-[0.035]" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="48" id="craftDiamond" patternUnits="userSpaceOnUse" width="48">
+<path d="M 24 0 L 48 24 L 24 48 L 0 24 Z" fill="none" stroke="#6a2600" stroke-width="1.2"></path>
+<circle cx="24" cy="24" fill="#7f5700" r="1.5"></circle>
+</pattern>
+</defs>
+<rect fill="url(#craftDiamond)" height="100%" width="100%"></rect>
+</svg>
+<!-- Top Spacer for Visual Elevation -->
+<div class="w-full pt-space-md flex justify-center items-center">
+<div class="h-1 w-12 rounded-full bg-outline-variant/40"></div>
+</div>
+<!-- Vertically Centered Master Focal Composition -->
+<div class="relative w-full flex flex-col items-center justify-center flex-grow -mt-4">
+<!-- Emblem Ambient Particle Swarm (Tech Nodes & Craft Sparks) -->
+<div class="absolute w-72 h-72 pointer-events-none">
+<span class="material-symbols-outlined text-secondary text-sm absolute top-4 left-10 animate-float-1" data-icon="sparkle">drive_file_rename_outline</span>
+<span class="material-symbols-outlined text-primary-container text-xs absolute top-12 right-8 animate-float-2" data-icon="auto_awesome">auto_awesome</span>
+<span class="material-symbols-outlined text-secondary text-xs absolute bottom-12 left-8 animate-float-3" data-icon="grain">grain</span>
+<div class="w-1.5 h-1.5 rounded-full bg-primary-container/40 absolute top-1/4 right-3 animate-float-1"></div>
+<div class="w-2 h-2 rounded-full bg-secondary-fixed-dim/70 absolute bottom-1/3 left-4 animate-float-2"></div>
+</div>
+<!-- Radiating Motion Rings (Loom Resonance & AI Connectivity) -->
+<div class="relative w-64 h-64 flex items-center justify-center">
+<!-- Outer Resonating Ring 3 -->
+<div class="absolute w-60 h-60 rounded-full border border-[#C9922E]/20 animate-ripple-1 border-dashed"></div>
+<!-- Concentric Resonating Ring 2 -->
+<div class="absolute w-52 h-52 rounded-full border border-[#8B3A0F]/20 animate-ripple-2"></div>
+<!-- Inner Resonating Ring 1 -->
+<div class="absolute w-44 h-44 rounded-full border border-[#C9922E]/35"></div>
+<!-- Central Circular Medallion -->
+<div class="relative z-10 w-32 h-32 rounded-full bg-gradient-to-br from-[#FFFDF9] via-[#FAF5EC] to-[#F1E6D4] p-1.5 shadow-[0_8px_24px_-4px_rgba(31,36,48,0.12),0_3px_8px_-2px_rgba(139,58,15,0.08)] border-[1.5px] border-[#8B3A0F]">
+<!-- Inner Ochre Filigree Ring -->
+<div class="w-full h-full rounded-full border border-[#C9922E]/70 flex items-center justify-center relative overflow-hidden bg-[#FAF6F0]"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEhH2fdvTvalDjvQzhNOu2_YplbnEZmAuwEkRsQnaEeUSyytdqOiHi7NBZ1PNA6e1ClJMrbqEp1FjajKeuNHe-CsnamklkKvTObTJhmwED_4lkv5o2uWYe5nNsRqlKbX8X6sYKXoJNNwlYURtcCOshGInT8TsL2j19J95FpLvKftDAkbzUAbwZy3l_pQwSNdFoR1E0r2Jq3Hv1l_Xu8vlsQw8McN-0kaETw9tcDog_EtnnBnGnbeXG" alt="Artisan hands shaping terracotta clay pot on potter wheel" class="w-full h-full object-cover rounded-full"><div class="absolute inset-0 bg-radial from-[#FFDBCE]/50 via-transparent to-transparent pointer-events-none opacity-40"></div></div>
+</div>
+</div>
+<!-- Wordmark & Vernacular Hierarchy -->
+<div class="mt- space-md flex flex-col items-center text-center px-4">
+<!-- Primary Brand Wordmark -->
+<h1 class="font-display-hero text-[31px] leading-tight font-bold tracking-tight text-primary-container drop-shadow-sm">
+          Karigar Connect
+        </h1>
+<!-- Interwoven Thread Divider Accent -->
+<div class="flex items-center justify-center space-x-2 my-2.5 w-48">
+<div class="h-[1.5px] flex-grow bg-gradient-to-r from-transparent to-[#C9922E]"></div>
+<div class="w-1.5 h-1.5 rotate-45 bg-[#C9922E]"></div>
+<div class="h-[1.5px] flex-grow bg-gradient-to-l from-transparent to-[#C9922E]"></div>
+</div>
+<!-- Tagline / Mission Anchor -->
+<p class="font-headline-sm text-sm italic font-medium text-[#3F4753] tracking-wide">
+          Bridging Hands to Markets
+        </p>
+<!-- Vernacular Cultural Rooting -->
+<p class="font-body-md text-xs font-semibold text-outline tracking-wider mt-1.5 opacity-90">
+          शिल्पकार से संसार तक
+        </p>
+</div>
+</div>
+<!-- Bottom Loading State & Institutional Credentials (Lower 12%) -->
+<div class="w-full flex flex-col items-center pb-space-sm space-y-3 z-20">
+<!-- 3 Gentle Pulsing Progress Dots -->
+<div class="flex items-center space-x-2.5 py-1">
+<div class="dot-1 w-2.5 h-2.5 rounded-full border border-[#8B3A0F]/70 bg-[#8B3A0F]/20"></div>
+<div class="dot-2 w-3 h-3 rounded-full bg-primary-container shadow-sm"></div>
+<div class="dot-3 w-2.5 h-2.5 rounded-full border border-[#8B3A0F]/70 bg-[#8B3A0F]/20"></div>
+</div>
+<!-- Institutional Attribution Stamp -->
+<div class="flex items-center space-x-1.5 text-on-surface-variant/75 text-[11px] font-medium tracking-tight">
+<span class="">Team KarigarConnect</span>
+<span class="text-secondary font-bold">·</span>
+<span class="">SIH 2026</span>
+<span class="text-secondary font-bold">·</span>
+<span class="font-semibold text-primary">PS 90</span>
+</div>
+<!-- Vernacular Craft Footer Gradient Strip -->
+<div class="w-36 h-[3.5px] rounded-full bg-gradient-to-r from-[#8B3A0F] via-[#C9922E] to-[#8B3A0F] opacity-80 mt-1"></div>
+</div>
+</main>
+
+
+</body></html>

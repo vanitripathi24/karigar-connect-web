@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html lang="hi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KarigarConnect - Voice Onboarding (SIH 2026 PS 90)</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Serif:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#6a2600",
+            "primary-container": "#8b3a0f",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#ffdbcd",
+            "secondary": "#7f5700",
+            "secondary-container": "#fef3c7",
+            "sand-bg": "#FAF6F0",
+            "sand-surface": "#F4EDE4",
+            "sand-card": "#FFFFFF",
+            "terracotta": "#8B3A0F",
+            "on-surface": "#1E1B18",
+            "on-surface-variant": "#60534C",
+            "outline-soft": "#E6DDD2"
+          },
+          fontFamily: {
+            "display-hero": ["Noto Serif", "serif"],
+            "headline-lg": ["Noto Serif", "serif"],
+            "headline-md": ["Noto Serif", "serif"],
+            "headline-sm": ["Noto Serif", "serif"],
+            "body-lg": ["Manrope", "sans-serif"],
+            "body-md": ["Manrope", "sans-serif"],
+            "body-sm": ["Manrope", "sans-serif"],
+            "label-md": ["Manrope", "sans-serif"],
+            "label-sm": ["Manrope", "sans-serif"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .material-symbols-outlined-fill {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    /* Concentric pulse rings */
+    @keyframes pulse-gentle {
+      0% { transform: scale(0.96); opacity: 0.7; }
+      50% { transform: scale(1.22); opacity: 0.15; }
+      100% { transform: scale(0.96); opacity: 0.7; }
+    }
+    @keyframes pulse-inner-glow {
+      0% { transform: scale(0.98); opacity: 0.9; }
+      50% { transform: scale(1.14); opacity: 0.35; }
+      100% { transform: scale(0.98); opacity: 0.9; }
+    }
+    .mic-ring-outer {
+      animation: pulse-gentle 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .mic-ring-inner {
+      animation: pulse-inner-glow 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    /* Rhythmic smooth soundwave bars */
+    @keyframes wave-serene {
+      0%, 100% { height: 7px; transform: scaleY(0.7); }
+      50% { height: 26px; transform: scaleY(1.15); }
+    }
+    .audio-bar {
+      animation: wave-serene 1.2s ease-in-out infinite;
+    }
+    .audio-bar:nth-child(2) { animation-delay: 0.12s; }
+    .audio-bar:nth-child(3) { animation-delay: 0.25s; }
+    .audio-bar:nth-child(4) { animation-delay: 0.4s; }
+    .audio-bar:nth-child(5) { animation-delay: 0.18s; }
+    .audio-bar:nth-child(6) { animation-delay: 0.32s; }
+    .audio-bar:nth-child(7) { animation-delay: 0.46s; }
+
+    .gentle-card-shadow {
+      box-shadow: 0 12px 32px -8px rgba(106, 38, 0, 0.08), 0 2px 8px -2px rgba(0, 0, 0, 0.04);
+    }
+    body {
+      min-height: max(884px, 100dvh);
+    }
+
+    /* Smooth text cycling transition styles */
+    .transition-multilingual {
+      transition: opacity 0.32s cubic-bezier(0.4, 0, 0.2, 1), transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  </style>
+</head>
+<body class="bg-sand-bg text-on-surface antialiased min-h-screen flex justify-center selection:bg-primary-fixed selection:text-primary">
+<!-- Main Mobile Container -->
+<div class="w-full max-w-md bg-sand-bg flex flex-col min-h-screen relative pb-6 px-4 sm:px-6">
+<!-- 1. Minimal Pristine Top Bar -->
+<header class="flex justify-between items-center w-full py-4 sticky top-0 z-30 bg-sand-bg/95 backdrop-blur-sm">
+<div class="flex items-center gap-3">
+<button aria-label="Go back" class="w-10 h-10 rounded-full flex items-center justify-center bg-sand-surface text-terracotta active:scale-95 transition-transform shadow-sm">
+<span class="material-symbols-outlined font-bold text-xl">arrow_back</span>
+</button>
+<span class="font-headline-md text-xl font-bold tracking-tight text-terracotta">KarigarConnect</span>
+</div>
+<!-- Clean Minimal Institutional Badge -->
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-sand-surface border border-outline-soft">
+<span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+<span class="font-label-sm text-xs font-semibold text-on-surface-variant">SIH 2026 · PS 90</span>
+</div>
+</header>
+<!-- 2. Dynamic Cycling Multilingual Greeting Banner -->
+<div class="my-1.5 flex justify-center w-full">
+<div class="inline-flex items-center gap-2 bg-sand-surface/90 border border-outline-soft/80 px-3.5 py-1.5 rounded-full shadow-sm max-w-full overflow-hidden">
+<span class="material-symbols-outlined text-sm text-terracotta animate-pulse shrink-0">auto_awesome</span>
+<span class="font-label-md text-xs font-bold text-terracotta transition-multilingual truncate" id="cycling-top-banner">Khamma Ghani! (राजस्थानी)</span>
+<span class="text-xs text-outline-soft">|</span>
+<span class="text-[11px] text-on-surface-variant font-medium transition-multilingual truncate" id="cycling-dialect-info">बोलियाँ स्वतः पहचानी जाएंगी</span>
+</div>
+</div>
+<!-- 3. Core Single Voice Step with Dynamic Cycling Multilingual Prompts -->
+<main class="flex-1 flex flex-col items-center justify-between py-2 text-center">
+<!-- Animated Rotating Artisan Welcome & Question Prompt -->
+<div class="flex flex-col items-center gap-1.5 mt-2 max-w-sm px-2 min-h-[96px] justify-center">
+<h1 class="font-display-hero text-2xl sm:text-[25px] font-bold text-on-surface leading-snug text-center transition-multilingual" id="cycling-heading">
+    नमस्ते कारीगर जी!<br/>
+<span class="text-terracotta">अपना परिचय दें</span>
+</h1>
+<p class="font-body-sm text-xs text-on-surface-variant font-medium text-center transition-multilingual leading-relaxed" id="cycling-subheading">
+    अपना नाम, काम और शहर बोलें — हम अपने आप आपकी प्रोफाइल बना देंगे।
+  </p>
+</div>
+<!-- 4. Massive Hero Central Voice Mic -->
+<div class="my-4 relative flex flex-col items-center justify-center">
+<!-- Concentric pulsing circles -->
+<div class="relative flex items-center justify-center">
+<div class="absolute w-44 h-44 rounded-full bg-terracotta/10 pointer-events-none mic-ring-outer" id="mic-ring-outer"></div>
+<div class="absolute w-36 h-36 rounded-full bg-terracotta/20 pointer-events-none mic-ring-inner" id="mic-ring-inner"></div>
+<!-- Hero Tap Mic Button -->
+<button aria-label="माइक दबाकर बोलें (Tap to speak)" class="relative z-10 w-28 h-28 rounded-full bg-gradient-to-b from-[#8B3A0F] to-[#702a06] text-white flex flex-col items-center justify-center shadow-xl border-4 border-[#ffdbcd] active:scale-95 transition-transform cursor-pointer focus:outline-none" id="hero-mic-button" onclick="toggleMic()">
+<span class="material-symbols-outlined text-4xl mb-0.5">mic</span>
+<span class="font-label-sm text-[10px] font-extrabold tracking-wider uppercase opacity-95">Tap to Speak</span>
+</button>
+</div>
+<!-- Listening status pill & rhythmic soundbars -->
+<div class="mt-4 flex flex-col items-center gap-2">
+<div class="flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold shadow-xs" id="listening-indicator">
+<span class="w-2 h-2 rounded-full bg-emerald-600 animate-ping"></span>
+<span class="transition-multilingual" id="listening-label">सुन रहे हैं... (Listening freely)</span>
+</div>
+<!-- Live audio waveform visualizer -->
+<div class="flex items-center gap-1.5 h-7 my-0.5" id="waveform">
+<span class="audio-bar w-1.5 bg-terracotta rounded-full"></span>
+<span class="audio-bar w-1.5 bg-secondary rounded-full"></span>
+<span class="audio-bar w-1.5 bg-terracotta rounded-full"></span>
+<span class="audio-bar w-1.5 bg-amber-700 rounded-full"></span>
+<span class="audio-bar w-1.5 bg-terracotta rounded-full"></span>
+<span class="audio-bar w-1.5 bg-secondary rounded-full"></span>
+<span class="audio-bar w-1.5 bg-terracotta rounded-full"></span>
+</div>
+<!-- Cycling Mic Subtext vernacular prompt -->
+<p class="font-body-sm text-xs font-bold text-terracotta tracking-wide transition-multilingual" id="cycling-mic-prompt">
+  माइक दबाकर बोलें / Tap or speak anytime
+</p>
+</div>
+</div>
+<!-- 5. Real-Time Speech Auto-Detection Profile Badge Card -->
+<div class="w-full bg-sand-card rounded-2xl p-4 border border-outline-soft gentle-card-shadow text-left mb-4">
+<div class="flex items-center justify-between border-b border-outline-soft/80 pb-2.5 mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-terracotta text-lg">auto_awesome</span>
+<span class="font-headline-sm text-xs font-bold text-on-surface uppercase tracking-wider" id="card-header-label">
+  पहचाना गया (Detected Profile)
+</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="text-[10px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600 animate-pulse"></span>
+<span id="card-detected-badge">भोजपुरी / Hindi</span>
+</span>
+<span class="text-[11px] font-bold text-emerald-700 bg-emerald-100/70 border border-emerald-300 px-2 py-0.5 rounded-full">
+    99% Match
+  </span>
+</div>
+</div>
+<!-- Clean structured profile fields -->
+<div class="grid grid-cols-1 gap-2.5 font-body-md text-xs">
+<div class="flex items-center justify-between py-1.5 border-b border-sand-surface">
+<span class="text-on-surface-variant font-medium flex items-center gap-2 text-xs">
+<span class="material-symbols-outlined text-base text-terracotta">person</span>
+<span id="label-name">नाम / Name</span>
+</span>
+<span class="font-bold text-on-surface text-sm text-right">रामेश्वर प्रसाद (Rameshwar)</span>
+</div>
+<div class="flex items-center justify-between py-1.5 border-b border-sand-surface">
+<span class="text-on-surface-variant font-medium flex items-center gap-2 text-xs">
+<span class="material-symbols-outlined text-base text-terracotta">palette</span>
+<span id="label-craft">शिल्प / Craft</span>
+</span>
+<span class="font-bold text-on-surface text-sm text-right">बनारसी जरी बुनाई (Brocade Silk)</span>
+</div>
+<div class="flex items-center justify-between py-1.5 border-b border-sand-surface">
+<span class="text-on-surface-variant font-medium flex items-center gap-2 text-xs">
+<span class="material-symbols-outlined text-base text-terracotta">location_on</span>
+<span id="label-location">स्थान / Location</span>
+</span>
+<span class="font-bold text-on-surface text-sm text-right">वाराणसी, उत्तर प्रदेश (Varanasi)</span>
+</div>
+<div class="flex items-center justify-between py-1.5">
+<span class="text-on-surface-variant font-medium flex items-center gap-2 text-xs">
+<span class="material-symbols-outlined text-base text-terracotta">translate</span>
+<span id="label-dialect">भाषा / Dialect</span>
+</span>
+<span class="font-bold text-terracotta text-sm text-right">भोजपुरी / हिंदी (Auto-Transcribed)</span>
+</div>
+</div>
+</div>
+<!-- 6. Bottom Actions: Large Dynamic Multilingual Cycling Confirm CTA -->
+<div class="w-full flex flex-col gap-2.5">
+<button class="w-full py-3.5 bg-terracotta hover:bg-[#702a06] text-white font-body-lg text-base font-bold rounded-xl shadow-md active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer" onclick="confirmAndProceed()">
+<span class="transition-multilingual" id="cycling-cta-label">आगे बढ़ें / Confirm &amp; Next</span>
+<span class="material-symbols-outlined text-xl">arrow_forward</span>
+</button>
+</div>
+</main>
+</div>
+<!-- Multilingual Smooth Cycling & Audio Interactivity Logic -->
+<script>
+  // 1. Dialect banner & greeting ticker
+  const topDialects = [
+    { greeting: "नमस्ते! (Hindi)", text: "बोलियाँ स्वतः पहचानी जाएंगी" },
+    { greeting: "Sat Sri Akal! (ਪੰਜਾਬੀ)", text: "ਬੋਲੀਆਂ ਆਪਣੇ ਆਪ ਪਛਾਣੀਆਂ ਜਾਣਗੀਆਂ" },
+    { greeting: "Nomoshkar! (বাংলা)", text: "বোলি নিজে থেকেই চেনা যাবে" },
+    { greeting: "Vanakkam! (தமிழ்)", text: "மொழிகள் தானாக அடையாளம் காணப்படும்" },
+    { greeting: "Namaskaram! (తెలుగు)", text: "భాషలు స్వయంచాలకంగా గుర్తించబడతాయి" },
+    { greeting: "Namaskara! (ಕನ್ನಡ)", text: "ಭಾಷೆಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪತ್ತೆಯಾಗುತ್ತವೆ" },
+    { greeting: "Khamma Ghani! (राजस्थानी)", text: "बोलियाँ खुद पहचानी जावेगी" },
+    { greeting: "Kem Cho! (ગુજરાતી)", text: "બોલીઓ આપમેળે ઓળખાઈ જશે" },
+    { greeting: "Welcome! (English)", text: "Dialects will be auto-detected" }
+  ];
+
+  // 2. Multilingual Rotating Main Prompt
+  const heroPrompts = [
+    {
+      heading: 'नमस्ते कारीगर जी!<br><span class="text-terracotta">अपना परिचय दें</span>',
+      sub: 'अपना नाम, काम और शहर बोलें — हम अपने आप आपकी प्रोफाइल बना देंगे।'
+    },
+    {
+      heading: 'ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ਜੀ!<br><span class="text-terracotta">ਆਪਣਾ ਪਰਿਚੈ ਦਿਓ</span>',
+      sub: 'ਆਪਣਾ ਨਾਮ, ਕੰਮ ਅਤੇ ਸ਼ਹਿਰ ਬੋਲੋ — ਪ੍ਰੋਫਾਈਲ ਆਪਣੇ ਆਪ ਬਣ ਜਾਵੇਗੀ।'
+    },
+    {
+      heading: 'নমস্কার কারিগর জি!<br><span class="text-terracotta">নিজের পরিচয় দিন</span>',
+      sub: 'আপনার নাম, কাজ এবং শহরের নাম বলুন — প্রোফাইল নিজে থেকেই তৈরি হবে।'
+    },
+    {
+      heading: 'வணக்கம் கைவினைஞரே!<br><span class="text-terracotta">உங்களை அறிமுகப்படுத்துங்கள்</span>',
+      sub: 'உங்கள் பெயர், தொழில் மற்றும் ஊரைக் கூறுங்கள் — விவரக்குறிப்பு தானாக உருவாகும்.'
+    },
+    {
+      heading: 'నమస్కారం కళాకారుడా!<br><span class="text-terracotta">మీ పరిచయం ఇవ్వండి</span>',
+      sub: 'మీ పేరు, పని మరియు నగరం చెప్పండి — ప్రొఫైల్ ఆటోమేటిక్‌గా రూపొందుతుంది.'
+    },
+    {
+      heading: 'नमस्कार कारागीर जी!<br><span class="text-terracotta">आपली ओळख करून द्या</span>',
+      sub: 'आपले नाव, काम आणि गाव बोला — प्रोफाइल आपोआप तयार होईल।'
+    },
+    {
+      heading: 'Namaste Artisan!<br><span class="text-terracotta">Introduce yourself</span>',
+      sub: 'Speak your name, craft, and city — we\'ll automatically build your profile.'
+    }
+  ];
+
+  // 3. Central mic prompts & listening statuses
+  const micPrompts = [
+    { status: "सुन रहे हैं... (Listening freely)", hint: "माइक दबाकर बोलें / Tap or speak anytime" },
+    { status: "ਸ਼ੁਣ ਰਹੇ ਹਾਂ... (ਸੁਣ ਰਿਹਾ ਹੈ)", hint: "ਮਾਈਕ ਦਬਾਓ ਅਤੇ ਬੋਲੋ / Tap to speak" },
+    { status: "শুনছি... (Listening)", hint: "মাইক টিপে কথা বলুন / Tap to speak" },
+    { status: "கேட்கிறோம்... (Listening)", hint: "மைக் அழுத்தி பேசவும் / Tap to speak" },
+    { status: "వింటున్నాము... (Listening)", hint: "మైక్ నొక్కి మాట్లాడండి / Tap to speak" },
+    { status: "ऐकत आहोत... (Listening)", hint: "माइक दाबून बोला / Tap to speak" },
+    { status: "Listening freely...", hint: "Speak anytime or tap to pause" }
+  ];
+
+  // 4. Cycling bottom action CTA labels
+  const ctaLabels = [
+    "आगे बढ़ें / Confirm & Next",
+    "ਅੱਗੇ ਵਧੋ (Confirm & Next)",
+    "এগিয়ে যান (Confirm & Next)",
+    "தொடரவும் (Confirm & Next)",
+    "ముందుకు సాగండి (Confirm & Next)",
+    "पुढे चला (Confirm & Next)",
+    "Confirm & Next"
+  ];
+
+  // Helper function to animate element transitions smoothly
+  function cycleText(element, newHtml, transformDirection = -4) {
+    if (!element) return;
+    element.style.opacity = '0';
+    element.style.transform = `translateY(${transformDirection}px)`;
+    setTimeout(() => {
+      element.innerHTML = newHtml;
+      element.style.opacity = '1';
+      element.style.transform = 'translateY(0)';
+    }, 280);
+  }
+
+  let dialectIndex = 0;
+  let mainIndex = 0;
+
+  // Main synchronized multilingual ticker loop
+  setInterval(() => {
+    // 1. Top banner cycling
+    dialectIndex = (dialectIndex + 1) % topDialects.length;
+    const topBannerEl = document.getElementById("cycling-top-banner");
+    const topInfoEl = document.getElementById("cycling-dialect-info");
+    cycleText(topBannerEl, topDialects[dialectIndex].greeting, -3);
+    cycleText(topInfoEl, topDialects[dialectIndex].text, -3);
+
+    // 2. Primary welcome & subheadings
+    mainIndex = (mainIndex + 1) % heroPrompts.length;
+    const headingEl = document.getElementById("cycling-heading");
+    const subheadingEl = document.getElementById("cycling-subheading");
+    cycleText(headingEl, heroPrompts[mainIndex].heading, -5);
+    cycleText(subheadingEl, heroPrompts[mainIndex].sub, -4);
+
+    // 3. Mic status pill & hint subtext (only if mic is currently listening)
+    if (isListening) {
+      const listeningLabel = document.getElementById("listening-label");
+      cycleText(listeningLabel, micPrompts[mainIndex].status, -3);
+    }
+    const micPromptEl = document.getElementById("cycling-mic-prompt");
+    cycleText(micPromptEl, micPrompts[mainIndex].hint, -3);
+
+    // 4. CTA button
+    const ctaEl = document.getElementById("cycling-cta-label");
+    cycleText(ctaEl, ctaLabels[mainIndex], -3);
+  }, 3200);
+
+  // Mic recording toggler
+  let isListening = true;
+  function toggleMic() {
+    isListening = !isListening;
+    const ringOuter = document.getElementById('mic-ring-outer');
+    const ringInner = document.getElementById('mic-ring-inner');
+    const waveform = document.getElementById('waveform');
+    const indicator = document.getElementById('listening-indicator');
+    const label = document.getElementById('listening-label');
+
+    if (isListening) {
+      ringOuter.classList.add('mic-ring-outer');
+      ringInner.classList.add('mic-ring-inner');
+      waveform.style.opacity = '1';
+      indicator.className = "flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold shadow-xs";
+      label.textContent = micPrompts[mainIndex].status;
+    } else {
+      ringOuter.classList.remove('mic-ring-outer');
+      ringInner.classList.remove('mic-ring-inner');
+      waveform.style.opacity = '0.25';
+      indicator.className = "flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold shadow-xs";
+      label.textContent = "माइक रुका है (Mic paused - tap to resume)";
+    }
+  }
+
+  function confirmAndProceed() {
+    alert("कारीगर प्रोफाइल सत्यापित! Profile Verified & Saved for Rameshwar Prasad (SIH 2026 PS 90)");
+  }
+</script>
+</body></html>

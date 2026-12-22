@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>KarigarConnect - Handcrafted Product Detail</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Serif:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#89726a",
+            "surface-variant": "#dee2f3",
+            "tertiary": "#224226",
+            "on-error-container": "#93000a",
+            "secondary": "#7f5700",
+            "background": "#faf9ff",
+            "surface-container": "#e9edfe",
+            "secondary-fixed-dim": "#f9bc55",
+            "on-secondary-container": "#744f00",
+            "inverse-primary": "#ffb596",
+            "surface-dim": "#d5d9ea",
+            "on-surface-variant": "#55433b",
+            "surface-bright": "#faf9ff",
+            "on-primary": "#ffffff",
+            "primary": "#6a2600",
+            "surface-container-high": "#e4e8f8",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#aad0a9",
+            "secondary-container": "#ffc159",
+            "on-secondary-fixed-variant": "#604100",
+            "on-surface": "#161b27",
+            "tertiary-fixed": "#c6edc4",
+            "tertiary-fixed-dim": "#abd0a9",
+            "tertiary-container": "#395a3b",
+            "on-primary-fixed": "#360f00",
+            "outline-variant": "#dcc1b7",
+            "on-secondary": "#ffffff",
+            "primary-container": "#8b3a0f",
+            "on-primary-fixed-variant": "#7b2f03",
+            "on-secondary-fixed": "#281900",
+            "on-primary-container": "#ffb596",
+            "surface-container-low": "#f1f3ff",
+            "primary-fixed-dim": "#ffb596",
+            "inverse-on-surface": "#edf0ff",
+            "secondary-fixed": "#ffdead",
+            "error": "#ba1a1a",
+            "on-background": "#161b27",
+            "on-tertiary-fixed": "#012108",
+            "on-error": "#ffffff",
+            "surface-tint": "#9a451a",
+            "error-container": "#ffdad6",
+            "primary-fixed": "#ffdbcd",
+            "surface-container-highest": "#dee2f3",
+            "on-tertiary-fixed-variant": "#2e4e30",
+            "surface-container-lowest": "#ffffff",
+            "surface": "#faf9ff",
+            "inverse-surface": "#2b303d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "margin": "1rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Manrope"],
+            "display-hero": ["Noto Serif"],
+            "body-lg": ["Manrope"],
+            "headline-lg": ["Noto Serif"],
+            "stat-numeral": ["Manrope"],
+            "headline-sm": ["Noto Serif"],
+            "label-md": ["Manrope"],
+            "headline-md": ["Noto Serif"],
+            "body-md": ["Manrope"],
+            "body-sm": ["Manrope"]
+          },
+          "fontSize": {
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }],
+            "display-hero": ["36px", { "lineHeight": "44px", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["26px", { "lineHeight": "34px", "fontWeight": "600" }],
+            "stat-numeral": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "headline-sm": ["17px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .craft-grain {
+      background-color: #F4EDE4;
+      background-image: radial-gradient(#E2D7C8 0.75px, transparent 0.75px);
+      background-size: 12px 12px;
+    }
+  </style>
+</head>
+<body class="craft-grain min-h-screen text-on-surface antialiased flex flex-col justify-between">
+<!-- Mobile Viewport Container: iPhone standard ~375-428px max-w-md -->
+<div class="w-full max-w-md mx-auto min-h-screen flex flex-col bg-surface-bright shadow-2xl relative pb-32">
+<!-- 1. STICKY TOP APP BAR (From Shared Components & Specifications) -->
+<header class="flex justify-between items-center w-full px-margin py-space-sm max-w-md mx-auto sticky top-0 z-40 bg-surface shadow-sm transition-colors">
+<div class="flex items-center gap-2">
+<button aria-label="Back" class="p-1 rounded-full hover:bg-surface-container-high transition-colors active:scale-95" type="button">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md font-bold text-primary tracking-tight">KarigarConnect</span>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-primary font-label-sm text-label-sm bg-primary-fixed">SIH 2026 · PS 90</span>
+<button aria-label="Share" class="p-2 rounded-full hover:bg-surface-container-high text-on-surface-variant transition-colors active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+<button aria-label="Wishlist" class="p-2 rounded-full hover:bg-surface-container-high text-on-surface-variant transition-colors active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+<button aria-label="Cart" class="p-2 rounded-full hover:bg-surface-container-high text-on-surface-variant transition-colors relative active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+<span class="absolute top-1 right-1 w-4 h-4 bg-primary-container text-on-primary rounded-full text-[10px] font-bold flex items-center justify-center">2</span>
+</button>
+</div>
+</header>
+<!-- MAIN SCROLLABLE CONTENT CANVAS -->
+<main class="flex-1 flex flex-col gap-space-lg">
+<!-- 2. PRODUCT IMAGE GALLERY -->
+<section class="w-full flex flex-col">
+<div class="relative w-full aspect-square bg-surface-container-low overflow-hidden">
+<!-- Hero Product Image -->
+<img alt="Handcrafted Assamese bamboo fruit and storage basket intricately woven with fine twill patterns resting on an exhibition pedestal" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzaEm0hRCG2mAOC3P7eP1kcF1kRWFH3ay1YjV_rDzXk-AotSCfrvruuvlAaQdUgxF8EV7IC99YRNVU1IVrB56nPFfmwKH696OmMyfKrTlw2jfJQMmuemRBijrIKKrwCjEs4uKCrs9dAoJHSZagK_dAVXsUqwHjcN-MIi1U84gLnfNTv-jJ9K-fq4RnJ0N-7FjiqD4bC53Wn1cWvlUrGuYnUW_EXyHa4Xy2r2EVkR3KFhJaUh8iptU-"/>
+<!-- Floating Badges -->
+<div class="absolute top-3 left-3 bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1 rounded-full shadow-sm flex items-center gap-1.5 border border-outline-variant">
+<span class="text-secondary font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+              AI-Enhanced Studio Photo
+            </span>
+</div>
+<div class="absolute bottom-3 right-3 bg-on-surface/75 text-surface px-2.5 py-0.5 rounded-full font-label-sm text-label-sm backdrop-blur-sm">
+            1/5
+          </div>
+</div>
+<!-- Thumbnails Strip -->
+<div class="px-margin pt-space-sm flex items-center gap-2 overflow-x-auto no-scrollbar">
+<button class="w-14 h-14 rounded-lg overflow-hidden border-2 border-primary-container flex-shrink-0 shadow-sm" type="button">
+<img alt="Thumb 1" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzaEm0hRCG2mAOC3P7eP1kcF1kRWFH3ay1YjV_rDzXk-AotSCfrvruuvlAaQdUgxF8EV7IC99YRNVU1IVrB56nPFfmwKH696OmMyfKrTlw2jfJQMmuemRBijrIKKrwCjEs4uKCrs9dAoJHSZagK_dAVXsUqwHjcN-MIi1U84gLnfNTv-jJ9K-fq4RnJ0N-7FjiqD4bC53Wn1cWvlUrGuYnUW_EXyHa4Xy2r2EVkR3KFhJaUh8iptU-"/>
+</button>
+<div class="w-14 h-14 rounded-lg overflow-hidden border border-outline-variant flex-shrink-0 bg-surface-container opacity-80">
+<img class="w-full h-full object-cover" data-alt="Close up detailed texture of natural woven bamboo fibers with organic golden brown tones and fine artisan craftsmanship" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYLd1yQHgRBW7mzaqb40wlKx8n5tObKTaVPn3Fm0JjsuIYBOW6uc1k2OZ72JaYQtccuPIp_3G9q-ETgz6719x6zdYOa9chIjwzNF8Tgev8xaWfJZ569pHJUD4tSo20EHqfEZYGyjPgYKSH3BNcqG6AIY0uvWLmdj3qT6M2FankczCzZD1xXdgwd0UbOAzvPpOuflmtHq1iWskX6ZJPV1xOdap-WThv0zG_uEzx7RCFOApejj1BYSFZ"/>
+</div>
+<div class="w-14 h-14 rounded-lg overflow-hidden border border-outline-variant flex-shrink-0 bg-surface-container opacity-80">
+<img class="w-full h-full object-cover" data-alt="Artisanal handwoven basket placed on a warm wooden dining table filled with vibrant fresh organic apples and citrus fruits" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmTs9aKmfxdTKrpMRtdic5IFqvai7g5NmATLzvVgCs4EKBkeejq1Bx89RbkPtqTTMK1RLM_D_wyG2UMqfrEjszudgQPRToPNTvZt3eP-5vVDEk-_ugxrwe2gwzUOXCGjDcuBd01FRcc7gRFeecEAAhd7WttMFYQjNuISYkooMBmgq80DpzASGPmjmpGMmTExum7bGniCm71MjEjw_82wjpq4eD_o1Z-fxNjLQ_7jbDUYOQHbsf1Mnh"/>
+</div>
+<div class="w-14 h-14 rounded-lg overflow-hidden border border-outline-variant flex-shrink-0 bg-surface-container opacity-80">
+<img class="w-full h-full object-cover" data-alt="Macro perspective of traditional woven rim and edge binding of an Indian Assamese bamboo bowl crafted by master artisans" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuNidgush5eY6IsT8fbJtSow0gOKQTNIKu7YrC0e_K3U-qTWrDosEhG_UboRn3ZbAPGrZkKywteE9mdZqw6Sjv6f2qFz52sRJ6SqNUW_vChLLUwphMLis8aS_8k4f8FNaEgNJUTdBYeyDNujHllexZH8xLgs0RailxCIYHlhKgB-T39KEj6-t9-HQxEEbKpSgV2WZYnmYCMBlvTP-d6Ha2xuuDzCjJSPmzJ5b6KqxbFdp-6uUAgE7U"/>
+</div>
+<div class="w-14 h-14 rounded-lg overflow-hidden border border-outline-variant flex-shrink-0 bg-surface-container opacity-80 flex items-center justify-center text-on-surface-variant font-label-sm">
+            +1 video
+          </div>
+</div>
+<!-- Dot Pagination -->
+<div class="flex justify-center items-center gap-1.5 pt-2">
+<div class="w-4 h-1.5 rounded-full bg-primary-container"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-outline-variant"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-outline-variant"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-outline-variant"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-outline-variant"></div>
+</div>
+</section>
+<!-- 3. PRODUCT INFO BLOCK -->
+<section class="px-margin flex flex-col gap-space-md">
+<!-- Title & Cluster Origin -->
+<div class="flex flex-col gap-1">
+<h1 class="font-headline-lg text-headline-lg text-on-surface leading-tight font-semibold">
+            Hand-Woven Bamboo Fruit &amp; Storage Basket
+          </h1>
+<p class="font-body-md text-body-md text-on-surface-variant font-medium">
+            पारंपरिक असमिया हस्तनिर्मित बांस की टोकरी (Kamrup Cluster)
+          </p>
+</div>
+<!-- Star Ratings Row & Verification Tag -->
+<div class="flex flex-wrap items-center gap-2 pt-0.5">
+<div class="flex items-center gap-1 bg-secondary-container/40 px-2 py-0.5 rounded-md">
+<span class="font-label-md text-label-md font-bold text-on-secondary-fixed">4.6</span>
+<div class="flex text-secondary text-sm">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+</div>
+<a class="font-body-sm text-body-sm text-on-surface-variant underline hover:text-primary" href="#reviews">
+            (128 reviews)
+          </a>
+<span class="ml-auto inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-tertiary font-label-sm text-label-sm border border-tertiary-container/30">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+            GI &amp; Craft Verified
+          </span>
+</div>
+<!-- Dignity & Fair Price Card -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest border border-outline-variant shadow-sm flex flex-col gap-2.5">
+<div class="flex items-baseline gap-3">
+<span class="font-stat-numeral text-stat-numeral font-extrabold text-primary-container">₹1,450</span>
+<span class="font-body-lg text-body-lg text-outline line-through">₹1,900</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed-dim/40 text-tertiary font-label-sm text-label-sm font-bold">
+              24% OFF
+            </span>
+</div>
+<!-- Trust Badge / Artisan Cut -->
+<div class="p-2.5 rounded-lg bg-surface-container-high/60 border border-outline-variant/60 flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px] flex-shrink-0 mt-0.5">workspace_premium</span>
+<p class="font-body-sm text-body-sm text-on-surface font-medium leading-tight">
+<strong class="text-primary-container font-semibold">Dignity Pricing:</strong> 82% goes directly to the artisan's verified bank account via DBT linkage.
+            </p>
+</div>
+</div>
+<!-- Delivery & Availability -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest border border-outline-variant flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">local_shipping</span>
+<div>
+<p class="font-label-md text-label-md font-bold text-on-surface">Fast Delivery by Friday, 12 Oct</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Carbon-neutral artisan direct shipping</p>
+</div>
+</div>
+</div>
+<div class="flex gap-2">
+<div class="relative flex-1">
+<input class="w-full px-3 py-2 text-body-sm font-body-sm rounded-lg border border-outline-variant bg-surface-bright focus:outline-none focus:border-primary-container transition-colors" maxlength="6" placeholder="Enter Pincode" type="text" value="781001"/>
+</div>
+<button class="px-4 py-2 bg-surface-container text-primary font-label-md text-label-md font-bold rounded-lg border border-outline-variant hover:bg-surface-container-high active:scale-95 transition-all" type="button">
+              Check
+            </button>
+</div>
+<div class="flex items-center gap-2 pt-1 border-t border-outline-variant/40">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-tertiary font-bold">
+              In Stock · Handcrafted batch of 12 left
+            </span>
+</div>
+</div>
+</section>
+<!-- 4. SIGNATURE DIFFERENTIATOR: 'MEET THE MAKER' / PROVENANCE PASSPORT CARD -->
+<section class="px-margin">
+<div class="relative rounded-xl border border-secondary p-space-md bg-gradient-to-br from-surface-container-lowest via-[#FCF8F2] to-surface-container-low shadow-md overflow-hidden">
+<!-- Corner Stamp Accent -->
+<div class="absolute top-0 right-0 transform translate-x-2 -translate-y-2 bg-secondary-fixed text-on-secondary-fixed text-[9px] font-bold font-label-sm uppercase px-3 py-1 rotate-12 rounded shadow-sm border border-secondary/20">
+            Provenance Card
+          </div>
+<div class="flex gap-3.5 items-start">
+<!-- Artisan Avatar (IMG_14) -->
+<div class="relative flex-shrink-0">
+<div class="w-20 h-20 rounded-full border-2 border-primary-container p-0.5 shadow-sm overflow-hidden bg-surface-bright">
+<img alt="Dhaneswar Saikia, master Assamese bamboo craftsman in his village workshop smiling warmly in traditional attire" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-VVfhOmbENmy3TWegPKt1e8tA_6qlVhIUCVOT6XR5mS0q1rYlwdKsX0_g_UYjCJX4n0BTWMtZ2YmOaJSp0vcE658Gj1AL13SQdIPcWypgazrejP9Q8QPX5mpEBvbCwDztxT9u5d2DN0p85sSZcyvVqySRPW8ntCKzooHsi3FjHIWmnRRafw7oDlZ0TCfvck2uRtlbER9Vir4brT7ZRsNJJLsRoEAZvhk-FKMorF0svf-rAHf2izDY"/>
+</div>
+<span class="absolute -bottom-1 -right-1 bg-tertiary-fixed text-tertiary text-[12px] p-0.5 rounded-full border border-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[13px]">verified_user</span>
+</span>
+</div>
+<!-- Maker Information -->
+<div class="flex-1 flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Dhaneswar Saikia</h2>
+</div>
+<p class="font-label-md text-label-md text-primary-container font-semibold">Master Weaver · 32 Yrs Experience</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                Barpeta Craft Cluster, Assam
+              </p>
+</div>
+</div>
+<!-- Heritage Notes & Tags -->
+<div class="mt-3.5 pt-3 border-t border-outline-variant/60 flex flex-col gap-2.5">
+<p class="font-body-sm text-body-sm text-on-surface-variant italic">
+              "Every bamboo strand is split by hand at dawn when elasticity is optimal for intricate twill weaves."
+            </p>
+<!-- Audio Player Micro-interaction Pill -->
+<button class="w-full py-2 px-3 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm font-bold flex items-center justify-center gap-2 shadow-sm hover:opacity-95 active:scale-98 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+<span>Listen to Artisan Story (1:14 min · Assamese/Hindi)</span>
+</button>
+<!-- Metadata Badges -->
+<div class="flex flex-wrap gap-2 pt-1">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm border border-outline-variant/50">
+<span class="material-symbols-outlined text-[14px]">account_balance</span>
+                GI Certified: Assam Bamboo Crafts
+              </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container/30 text-on-secondary-fixed-variant font-label-sm text-label-sm border border-secondary/30">
+<span class="material-symbols-outlined text-[14px]">qr_code_2</span>
+                Blockchain Authenticity Stamp
+              </span>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. AI-GENERATED SMART DESCRIPTION -->
+<section class="px-margin flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[20px]">auto_stories</span>
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface">About this Product · शिल्प विवरण</h3>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-lowest border border-outline-variant shadow-sm flex flex-col gap-3">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+            Harvested sustainably from native wild Muli bamboo groves in the Brahmaputra valley, this multi-utility bowl showcases the traditional Assamese twill mesh weave. Smoked organically over rice husks for natural antimicrobial resilience and a warm honey-amber luster, each unit acts as breathable storage that keeps fruits naturally fresh for longer periods.
+          </p>
+<!-- Toggle Button for Regional Language -->
+<button class="self-start text-primary-container font-label-md text-label-md font-bold flex items-center gap-1 hover:underline active:scale-95" type="button">
+<span class="material-symbols-outlined text-[16px]">translate</span>
+            असमिया / हिंदी में पढ़ें (Read in Hindi)
+          </button>
+<!-- Extracted AI Attribute Chips Bento Grid -->
+<div class="grid grid-cols-2 gap-2 pt-2 border-t border-outline-variant/50">
+<div class="p-2.5 rounded-lg bg-surface-container-low border border-outline-variant/40 flex items-center gap-2">
+<span class="text-base">🌿</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Material</p>
+<p class="font-body-sm text-body-sm font-bold text-on-surface">Natural Muli Bamboo</p>
+</div>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low border border-outline-variant/40 flex items-center gap-2">
+<span class="text-base">✋</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Craft Technique</p>
+<p class="font-body-sm text-body-sm font-bold text-on-surface">Fine Twill Weave</p>
+</div>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low border border-outline-variant/40 flex items-center gap-2">
+<span class="text-base">🧼</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Maintenance</p>
+<p class="font-body-sm text-body-sm font-bold text-on-surface">Damp Cloth Wipe</p>
+</div>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low border border-outline-variant/40 flex items-center gap-2">
+<span class="text-base">⏱️</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Handcrafting Effort</p>
+<p class="font-body-sm text-body-sm font-bold text-on-surface">18 Hours / Piece</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. RATINGS & REVIEWS SECTION -->
+<section class="px-margin flex flex-col gap-3" id="reviews">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface">Customer Reviews (128)</h3>
+<!-- Rating Summary Box -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest border border-outline-variant shadow-sm flex flex-col gap-3">
+<div class="flex items-center gap-4">
+<div class="flex flex-col items-center justify-center p-3 bg-secondary-container/20 rounded-xl border border-secondary-container">
+<span class="font-stat-numeral text-stat-numeral font-extrabold text-on-surface">4.6</span>
+<div class="flex text-secondary text-xs">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">128 ratings</span>
+</div>
+<div class="flex-1 flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm w-3 text-on-surface-variant">5</span>
+<div class="flex-1 h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-secondary-container w-[78%] rounded-full"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant w-7 text-right">78%</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm w-3 text-on-surface-variant">4</span>
+<div class="flex-1 h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-secondary-container w-[16%] rounded-full"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant w-7 text-right">16%</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm w-3 text-on-surface-variant">3</span>
+<div class="flex-1 h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-secondary-container w-[4%] rounded-full"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant w-7 text-right">4%</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm w-3 text-on-surface-variant">2</span>
+<div class="flex-1 h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-secondary-container w-[1%] rounded-full"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant w-7 text-right">1%</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm w-3 text-on-surface-variant">1</span>
+<div class="flex-1 h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-secondary-container w-[1%] rounded-full"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant w-7 text-right">1%</span>
+</div>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-tertiary font-bold flex items-center gap-1 border-t border-outline-variant/40 pt-2">
+<span class="material-symbols-outlined text-[16px]">thumb_up</span>
+            94% of buyers recommend this verified artisan product
+          </p>
+</div>
+<!-- Authentic Review Cards -->
+<div class="flex flex-col gap-2.5">
+<!-- Review 1 -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest border border-outline-variant flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md font-bold text-on-surface">Priya Sharma</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-tertiary font-label-sm text-label-sm flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">check_circle</span> Verified
+                </span>
+</div>
+<div class="flex text-secondary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              "The weaving is unbelievably neat! The fact that I could listen to Dhaneswar ji's voice and scan the provenance tag when it arrived made it so special for our home."
+            </p>
+<span class="font-label-sm text-label-sm text-outline">Reviewed on 28 Sep 2024 · Bengaluru</span>
+</div>
+<!-- Review 2 -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest border border-outline-variant flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md font-bold text-on-surface">Arun Iyer</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-tertiary font-label-sm text-label-sm flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">check_circle</span> Verified
+                </span>
+</div>
+<div class="flex text-secondary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              "Much better quality than mass-produced retail baskets. Solid structure and pleasant bamboo fragrance. Glad the pricing is transparent and fair to the creator."
+            </p>
+<span class="font-label-sm text-label-sm text-outline">Reviewed on 15 Sep 2024 · Pune</span>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-xl border border-outline-variant bg-surface-container-lowest font-label-md text-label-md font-bold text-on-surface hover:bg-surface-container transition-colors" type="button">
+          View all 128 verified customer reviews
+        </button>
+</section>
+<!-- 7. MORE FROM THIS ARTISAN / CRAFT CLUSTER -->
+<section class="px-margin flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface">More from Barpeta Bamboo Cluster</h3>
+<a class="font-label-sm text-label-sm text-primary-container font-bold hover:underline" href="#">See All</a>
+</div>
+<!-- Horizontal Scroll Cards -->
+<div class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+<!-- Item 1 -->
+<div class="w-40 flex-shrink-0 p-2 rounded-xl bg-surface-container-lowest border border-outline-variant shadow-sm flex flex-col gap-2">
+<div class="w-full h-32 rounded-lg overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Minimalist handmade natural bamboo table planter with organic woven wicker lattice and succulent plant inside" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC--8rklOvNgQjEEq6Byp1f6n9lRax8F2PZAbOOCxgJXkw2QzrvtVlx9nWxONqqyTUCsyMZdb6FHmjqekrUBXI4Sc_86jQ0iqFyoenjQLhhfct1U0YiefWPyyItTh-WN1ofz3R9cy_TG0H_fFji5DOGCCI92kobuOR1bdE-q7q17nRWtgfyOPpvTi7gQ_pS6MUw01E94hHsk7VmQPozAdRK9F09nVPSjInnqzveJtfwybP9Am_eFAG2"/>
+</div>
+<div class="flex flex-col">
+<h4 class="font-label-md text-label-md font-bold text-on-surface truncate">Bamboo Table Planter</h4>
+<p class="font-body-sm text-body-sm font-extrabold text-primary-container">₹850</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="w-40 flex-shrink-0 p-2 rounded-xl bg-surface-container-lowest border border-outline-variant shadow-sm flex flex-col gap-2">
+<div class="w-full h-32 rounded-lg overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Set of six handcrafted round bamboo tea coasters with delicate spiral twill weave on a neutral clay surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDL9z1EQSgS-bA7Wk48sayeB4asrJXOXhIPn4azbZrBBmJU0bG50Ln6ONUMEHf3_UuPl39fLcZ9sF8hLbUBmWh57wLzCcMoL9E8x6_DU1a5ESzPWgC_IEQOFYi_AovGPFA5AON-KraLjL0q2cGtK5Gl66AqOl_4hg5sOMB9WU1DBfXB8EsVoFiIUYkJwergm-TUBDY3Qx4NRFbDmxemH_-LwPGftHP1mmtHCpmsvlsDik5WmQ99xPEs"/>
+</div>
+<div class="flex flex-col">
+<h4 class="font-label-md text-label-md font-bold text-on-surface truncate">Handwoven Tea Coaster Set</h4>
+<p class="font-body-sm text-body-sm font-extrabold text-primary-container">₹490</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="w-40 flex-shrink-0 p-2 rounded-xl bg-surface-container-lowest border border-outline-variant shadow-sm flex flex-col gap-2">
+<div class="w-full h-32 rounded-lg overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Authentic lacquered bamboo serving tray with natural polished edges and warm rustic earth pigments" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcXsQaeqiZB-KJ3CP_E4nvK0ss355ralWPQYV81F-e_msgfZPTDzPi92EW4dVZVLUQ7aOAfxqeI9aEFNQxKwpZDuoV-tZxg7IycFQZNJzr8Mun0hqPkQQJeJtQJDFU2DJ24jO0vMzCJaXz9PebGmGZjmyJG-Ikjz2JGJzq69OkWJdQezeGheppVcVc1zSNvQNvl8vpPBtueS1CasgHmhUkbmL-VW0zaIa2opTDd9n04bj9OmH6WTWM"/>
+</div>
+<div class="flex flex-col">
+<h4 class="font-label-md text-label-md font-bold text-on-surface truncate">Lacquered Bamboo Tray</h4>
+<p class="font-body-sm text-body-sm font-extrabold text-primary-container">₹1,120</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust Badges Strip -->
+<section class="px-margin py-2">
+<div class="grid grid-cols-3 gap-2 text-center p-3 rounded-xl bg-surface-container-high/40 border border-outline-variant/40">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-xl">handshake</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface mt-1">Direct from SHG</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-xl">security</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface mt-1">Safe Escrow Pay</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-xl">eco</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface mt-1">100% Biodegradable</span>
+</div>
+</div>
+</section>
+</main>
+<!-- 8. STICKY BOTTOM ACTION BAR (Docked for Checkout) -->
+<div class="fixed bottom-0 left-0 right-0 z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-2xl border-t border-outline-variant/60 max-w-md mx-auto">
+<!-- Continuous Accent Gradient Strip (Design System requirement) -->
+<div class="w-full h-1 bg-gradient-to-r from-primary-container via-secondary-container to-primary"></div>
+<div class="px-margin py-3 flex items-center gap-3">
+<!-- Quantity Stepper -->
+<div class="flex items-center border border-outline-variant rounded-xl bg-surface-bright p-1 shadow-sm">
+<button aria-label="Decrease quantity" class="w-7 h-7 flex items-center justify-center text-on-surface-variant hover:text-primary active:scale-95" type="button">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="w-6 text-center font-label-md text-label-md font-bold text-on-surface">1</span>
+<button aria-label="Increase quantity" class="w-7 h-7 flex items-center justify-center text-on-surface-variant hover:text-primary active:scale-95" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+<!-- Add to Cart (Secondary) -->
+<button class="flex-1 py-3 px-3 rounded-xl border-1.5 border-secondary bg-transparent hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-bold flex items-center justify-center gap-1.5 active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+<span>Add to Cart</span>
+</button>
+<!-- Buy Now (Primary Solid Terracotta) -->
+<button class="flex-1 py-3 px-3 rounded-xl bg-primary-container text-on-primary font-label-md text-label-md font-bold shadow-md hover:opacity-95 active:scale-95 flex items-center justify-center gap-1.5 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span>Buy Now · ₹1,450</span>
+</button>
+</div>
+<!-- Safe-area bottom padding -->
+<div class="h-2"></div>
+</div>
+</div>
+</body></html>

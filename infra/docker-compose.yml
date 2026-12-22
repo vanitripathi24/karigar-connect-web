@@ -1,0 +1,109 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: karigar
+    # Host port 5432 is taken by a pre-existing native Postgres install on
+    # this machine (unrelated to this project) — published on 5433 instead.
+    # Containers on the compose network still reach it at postgres:5432.
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  gateway:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ../services/gateway:/app
+    command: sh -c "npm install --omit=dev --no-audit --no-fund && node index.js"
+    environment:
+      PORT: 8000
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/karigar
+      REDIS_URL: redis://redis:6379
+    # Host port 8000 is taken by an unrelated local process on this
+    # machine (not part of this project) — published on 8010 instead;
+    # PORT inside the container is still 8000.
+    ports:
+      - "8010:8000"
+    depends_on:
+      - postgres
+      - redis
+
+  # cataloging (Phase 3) runs natively on the host, not in Docker: it needs
+  # torch/whisper/rembg, which are far cheaper to install once locally than
+  # to redownload into a container image on every rebuild. See
+  # services/cataloging/README.md.
+
+  # pricing (Phase 4) also runs natively, sharing cataloging's venv (open_clip
+  # needs the same torch already installed for Whisper). See
+  # services/pricing/README.md.
+
+  publishing:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ../services/publishing:/app
+    command: sh -c "npm install --omit=dev --no-audit --no-fund && node index.js"
+    environment:
+      PORT: 8003
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/karigar
+    ports:
+      - "8003:8003"
+    depends_on:
+      - postgres
+
+  escrow:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ../services/escrow:/app
+    command: sh -c "npm install --omit=dev --no-audit --no-fund && node index.js"
+    environment:
+      PORT: 8005
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/karigar
+    ports:
+      - "8005:8005"
+    depends_on:
+      - postgres
+
+  trust-safety:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ../services/trust-safety:/app
+    command: node index.js
+    environment:
+      PORT: 8006
+    ports:
+      - "8006:8006"
+
+  scheme-match:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ../services/scheme-match:/app
+    command: sh -c "npm install --omit=dev --no-audit --no-fund && node index.js"
+    environment:
+      PORT: 8007
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/karigar
+    ports:
+      - "8007:8007"
+    depends_on:
+      - postgres
+
+volumes:
+  pgdata:

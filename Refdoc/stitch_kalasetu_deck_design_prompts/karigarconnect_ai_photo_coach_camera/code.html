@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>KarigarConnect - AI Photo Coach</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Serif:ital,wght@0,600;0,700;1,400&amp;family=Rozha+One&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-surface": "#2b303d",
+            "tertiary": "#224226",
+            "on-primary-fixed-variant": "#7b2f03",
+            "on-secondary-fixed": "#281900",
+            "surface-container-high": "#e4e8f8",
+            "surface-container-highest": "#dee2f3",
+            "surface-tint": "#9a451a",
+            "primary-container": "#8b3a0f",
+            "inverse-primary": "#ffb596",
+            "surface-container": "#e9edfe",
+            "surface-container-low": "#f1f3ff",
+            "surface": "#faf9ff",
+            "on-tertiary-fixed-variant": "#2e4e30",
+            "outline-variant": "#dcc1b7",
+            "on-tertiary": "#ffffff",
+            "primary": "#6a2600",
+            "secondary-container": "#ffc159",
+            "secondary": "#7f5700",
+            "tertiary-container": "#395a3b",
+            "on-secondary-fixed-variant": "#604100",
+            "tertiary-fixed-dim": "#abd0a9",
+            "primary-fixed": "#ffdbcd",
+            "on-secondary": "#ffffff",
+            "secondary-fixed-dim": "#f9bc55",
+            "on-tertiary-container": "#aad0a9",
+            "on-surface": "#161b27",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#ffb596",
+            "surface-dim": "#d5d9ea",
+            "surface-container-lowest": "#ffffff",
+            "surface-bright": "#faf9ff",
+            "on-primary": "#ffffff",
+            "surface-variant": "#dee2f3",
+            "error": "#ba1a1a",
+            "on-error-container": "#93000a",
+            "inverse-on-surface": "#edf0ff",
+            "on-background": "#161b27",
+            "background": "#faf9ff",
+            "outline": "#89726a",
+            "secondary-fixed": "#ffdead",
+            "on-primary-fixed": "#360f00",
+            "on-secondary-container": "#744f00",
+            "error-container": "#ffdad6",
+            "tertiary-fixed": "#c6edc4",
+            "on-primary-container": "#ffb596",
+            "on-tertiary-fixed": "#012108",
+            "on-surface-variant": "#55433b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "display-hero": ["Noto Serif"],
+            "body-md": ["Manrope"],
+            "stat-numeral": ["Manrope"],
+            "headline-lg": ["Noto Serif"],
+            "headline-md": ["Noto Serif"],
+            "body-sm": ["Manrope"],
+            "label-md": ["Manrope"],
+            "headline-sm": ["Noto Serif"],
+            "label-sm": ["Manrope"],
+            "body-lg": ["Manrope"]
+          },
+          "fontSize": {
+            "display-hero": ["36px", {"lineHeight": "44px", "fontWeight": "700"}],
+            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "stat-numeral": ["32px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+            "headline-lg": ["26px", {"lineHeight": "34px", "fontWeight": "600"}],
+            "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+            "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+            "label-md": ["13px", {"lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+            "headline-sm": ["17px", {"lineHeight": "24px", "fontWeight": "600"}],
+            "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700"}],
+            "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    @keyframes pulseWave {
+      0%, 100% { height: 6px; }
+      50% { height: 18px; }
+    }
+    @keyframes targetHalo {
+      0%, 100% { transform: scale(1); opacity: 0.35; }
+      50% { transform: scale(1.04); opacity: 0.75; }
+    }
+    @keyframes arrowBounceLeft {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-8px); }
+    }
+    .wave-bar-1 { animation: pulseWave 0.8s ease-in-out infinite 0.1s; }
+    .wave-bar-2 { animation: pulseWave 0.8s ease-in-out infinite 0.25s; }
+    .wave-bar-3 { animation: pulseWave 0.8s ease-in-out infinite 0.4s; }
+    .wave-bar-4 { animation: pulseWave 0.8s ease-in-out infinite 0.15s; }
+    
+    .target-ring {
+      animation: targetHalo 2.4s ease-in-out infinite;
+    }
+    .coach-arrow {
+      animation: arrowBounceLeft 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-inverse-surface flex justify-center items-center min-h-screen select-none font-body-md text-on-surface antialiased p-0 sm:p-4">
+<!-- Mobile Viewport Frame (375x812 iPhone Standard Canvas) -->
+<main class="relative w-full max-w-[390px] h-[844px] max-h-[100vh] overflow-hidden bg-black shadow-2xl rounded-none sm:rounded-[40px] border-0 sm:border-[6px] sm:border-inverse-surface flex flex-col justify-between">
+<!-- Full-bleed Camera Feed Background with Vignette -->
+<div class="absolute inset-0 z-0 pointer-events-none">
+<img alt="Artisan ceramic terracotta vessel positioned slightly right on rustic wooden pottery workshop table" class="w-full h-full object-cover object-center transform scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZloRQSZTTKFzaMRFZNFaqyhm3l9_DKX0Wk9mtlBdhhjzAGtZ9b9refm-occatUJ-eTNes-wejr-aBwdj_GuHhRnQnMRcvscI6sxAWd5WVATqj-ZPKYJG0vu552JAgLmCxv2uep7gakfKz0XmvCvIuoJx6U_wdGK8qfMgrqBTLa1cwe8iadK2gKhhfC8OkCyDSRNL-tyqc0MPX14fyDFZQCNqdPdduDMho1Y_muWIvtJ1HFkolNHWk"/>
+<!-- Camera Lens Framing Grid Overlay (Subtle composition lines) -->
+<div class="absolute inset-0 grid grid-cols-3 grid-rows-3 pointer-events-none opacity-25">
+<div class="border-r border-b border-surface-container-lowest/40"></div>
+<div class="border-r border-b border-surface-container-lowest/40"></div>
+<div class="border-b border-surface-container-lowest/40"></div>
+<div class="border-r border-b border-surface-container-lowest/40"></div>
+<div class="border-r border-b border-surface-container-lowest/40"></div>
+<div class="border-b border-surface-container-lowest/40"></div>
+<div class="border-r border-surface-container-lowest/40"></div>
+<div class="border-r border-surface-container-lowest/40"></div>
+<div></div>
+</div>
+<!-- Vignette & Lighting Atmosphere Layer -->
+<div class="absolute inset-0 bg-radial from-transparent via-black/20 to-black/80 pointer-events-none"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-black/70 via-transparent to-black/90 pointer-events-none"></div>
+</div>
+<!-- ============================================================ -->
+<!-- TOP BAR OVERLAY & VOICE-FIRST ASSISTANT CUES                 -->
+<!-- ============================================================ -->
+<header class="relative z-30 pt-4 px-margin flex flex-col gap-2.5">
+<!-- Status & Utility Controls Row -->
+<div class="flex items-center justify-between w-full">
+<!-- Circular Back Button -->
+<button aria-label="Go Back" class="w-10 h-10 rounded-full bg-inverse-surface/60 backdrop-blur-md text-surface flex items-center justify-center border border-surface-container-lowest/15 hover:bg-inverse-surface/80 active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-surface" data-icon="arrow_back">arrow_back</span>
+</button>
+<!-- Product Angle Step Badge -->
+<div class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-inverse-surface/75 backdrop-blur-md border border-outline-variant/30 text-surface shadow-md">
+<span class="material-symbols-outlined text-secondary-container text-[16px]" data-icon="photo_camera" style="font-variation-settings: 'FILL' 1;">photo_camera</span>
+<span class="font-label-md text-label-md text-surface font-semibold">Product Photo · <span class="text-secondary-fixed">1 of 4 angles</span></span>
+</div>
+<!-- Camera Control Badges (Flash & Grid) -->
+<div class="flex items-center gap-1.5">
+<button aria-label="Toggle Flash" class="w-10 h-10 rounded-full bg-inverse-surface/60 backdrop-blur-md text-surface flex items-center justify-center border border-surface-container-lowest/15 hover:bg-inverse-surface/80 active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="flash_auto">flash_auto</span>
+</button>
+<button aria-label="Toggle Grid View" class="w-10 h-10 rounded-full bg-inverse-surface/60 backdrop-blur-md text-surface flex items-center justify-center border border-surface-container-lowest/15 hover:bg-inverse-surface/80 active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-surface" data-icon="grid_4x4">grid_4x4</span>
+</button>
+</div>
+</div>
+<!-- Voice Guidance Strip: Artisan Accessible Audio Feedback -->
+<aside aria-label="AI Audio Guidance" class="w-full flex justify-center">
+<div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-inverse-surface/85 backdrop-blur-md border border-secondary/50 shadow-lg">
+<!-- Animated Voice Wave Bar Cluster -->
+<div aria-hidden="true" class="flex items-center gap-0.5 h-5 px-0.5 text-secondary-container">
+<span class="w-1 bg-secondary-container rounded-full wave-bar-1 h-2"></span>
+<span class="w-1 bg-secondary-container rounded-full wave-bar-2 h-4"></span>
+<span class="w-1 bg-secondary-container rounded-full wave-bar-3 h-3"></span>
+<span class="w-1 bg-secondary-container rounded-full wave-bar-4 h-5"></span>
+</div>
+<div class="flex flex-col text-left leading-tight">
+<div class="flex items-center gap-1">
+<span class="font-label-sm text-[10px] text-secondary-fixed font-bold tracking-wider uppercase">AI Coach Speaking</span>
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-secondary-container animate-ping"></span>
+</div>
+<p class="font-body-sm text-[12px] text-surface font-medium">
+              "थोड़ा बाएं घुमाएं" <span class="text-surface-container-high/80 font-normal">(Turn slightly left)</span>
+</p>
+</div>
+</div>
+</aside>
+</header>
+<!-- ============================================================ -->
+<!-- CENTER: ARTISAN VISUAL COACHING GUIDANCE CANVAS             -->
+<!-- ============================================================ -->
+<div class="relative flex-1 w-full flex items-center justify-center pointer-events-none px-margin">
+<!-- Target Center Framing Box (Ideal centering bounding zone) -->
+<div class="relative w-[240px] h-[240px] -mt-12 flex items-center justify-center">
+<!-- Pulsing Ambient Target Halo -->
+<div class="target-ring absolute inset-0 rounded-[28px] border-2 border-dashed border-secondary-fixed-dim bg-secondary-fixed/5 shadow-[0_0_24px_rgba(201,146,46,0.25)]"></div>
+<!-- Crosshair Centering Reticle (Technical generative confidence) -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="w-3 h-3 rounded-full border border-secondary-container/80 bg-secondary-container/20"></div>
+<div class="absolute w-8 h-[1px] bg-secondary-fixed/50"></div>
+<div class="absolute h-8 w-[1px] bg-secondary-fixed/50"></div>
+</div>
+<!-- Corner Frame Notches (Viewfinder markers) -->
+<div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-secondary-container rounded-tl-lg"></div>
+<div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-secondary-container rounded-tr-lg"></div>
+<div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-secondary-container rounded-bl-lg"></div>
+<div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-secondary-container rounded-br-lg"></div>
+<!-- Top Target Guidance Pill: Distance (Positive check) -->
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-full bg-tertiary-container/90 backdrop-blur-md border border-tertiary-fixed-dim/60 shadow-md flex items-center gap-1 whitespace-nowrap">
+<span class="material-symbols-outlined text-tertiary-fixed text-[14px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-sm text-[11px] text-tertiary-fixed font-semibold tracking-wide">दूरी सही है · Good Distance</span>
+</div>
+<!-- Left Target Guidance Pill: Lighting (Warning) -->
+<div class="absolute -bottom-4 left-2 px-2.5 py-1 rounded-full bg-inverse-surface/90 backdrop-blur-md border border-secondary/70 shadow-md flex items-center gap-1 whitespace-nowrap">
+<span class="material-symbols-outlined text-secondary-fixed text-[14px]" data-icon="light_mode">light_mode</span>
+<span class="font-label-sm text-[10px] text-surface font-semibold">प्रकाश धीमा है · Low Light</span>
+</div>
+<!-- Right Target Guidance Pill: Angle Alignment (Correction) -->
+<div class="absolute -bottom-4 right-2 px-2.5 py-1 rounded-full bg-inverse-surface/90 backdrop-blur-md border border-secondary/70 shadow-md flex items-center gap-1 whitespace-nowrap">
+<span class="material-symbols-outlined text-secondary-fixed text-[14px]" data-icon="screen_rotation">screen_rotation</span>
+<span class="font-label-sm text-[10px] text-surface font-semibold">एंगल 15° झुकाएं · Tilt 15°</span>
+</div>
+</div>
+<!-- High-Contrast Directional Coaching Vector (Pointing Artisan Left) -->
+<div class="coach-arrow absolute right-4 top-1/2 -translate-y-8 flex flex-col items-center pointer-events-auto">
+<div class="flex items-center gap-1 bg-secondary-container/95 text-on-secondary-fixed backdrop-blur-md px-3 py-1.5 rounded-full shadow-xl border border-secondary-fixed font-body-md font-bold">
+<span class="material-symbols-outlined text-primary text-[22px] font-black" data-icon="arrow_back">arrow_back</span>
+<div class="flex flex-col text-left">
+<span class="text-[13px] leading-tight font-extrabold text-primary-container">थोड़ा बाएं लाएं</span>
+<span class="font-label-sm text-[9px] text-on-secondary-fixed-variant leading-none">Move pot left</span>
+</div>
+</div>
+<!-- Directional indicator tail indicator -->
+<div class="w-2 h-2 bg-secondary-container rotate-45 -mt-1 shadow-sm"></div>
+</div>
+</div>
+<!-- ============================================================ -->
+<!-- BOTTOM ZONE OVERLAY: FROSTED COCKPIT & CAPTURE ENGINE       -->
+<!-- ============================================================ -->
+<section aria-label="Camera Controls" class="relative z-30 w-full bg-gradient-to-t from-inverse-surface via-inverse-surface/95 to-transparent pt-6 pb-6 px-margin flex flex-col items-center">
+<!-- Auto-capture Reassurance Pill -->
+<div class="mb-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-container/85 border border-primary-fixed-dim/40 backdrop-blur-md shadow-lg">
+<span class="material-symbols-outlined text-secondary-fixed text-[16px] animate-spin" data-icon="sparkles" style="font-variation-settings: 'FILL' 1;">arrow_back_ios_new</span>
+<p class="font-label-sm text-[11px] text-surface font-semibold tracking-wide text-center">
+          सही एंगल मिलते ही अपने आप फोटो लेगा <span class="text-primary-fixed opacity-80 font-normal">| Auto-capture on align</span>
+</p>
+</div>
+<!-- Central Capture Controls Hub -->
+<div class="w-full flex items-center justify-between max-w-[320px] px-2">
+<!-- Left Item: Captured Gallery Progress Stack -->
+<button aria-label="Review 0 of 4 angles captured" class="flex flex-col items-center gap-1 group active:scale-95 transition-transform" type="button">
+<div class="relative w-12 h-12 rounded-xl bg-inverse-surface/80 border-2 border-outline-variant/50 flex items-center justify-center overflow-hidden shadow-inner group-hover:border-secondary-fixed">
+<span class="material-symbols-outlined text-surface-variant text-[22px]" data-icon="photo_library">photo_library</span>
+<!-- Progress badge count -->
+<span class="absolute bottom-0 inset-x-0 bg-primary/90 text-surface text-[9px] font-bold text-center py-0.2">
+              0 / 4
+            </span>
+</div>
+<span class="font-label-sm text-[10px] text-surface-container-high/70">गैलरी / Angles</span>
+</button>
+<!-- Center Shutter: Automatic Trigger Status Indicator -->
+<div class="relative flex items-center justify-center">
+<!-- Alignment progress ring SVG -->
+<svg class="w-20 h-20 -rotate-90 pointer-events-none" viewbox="0 0 80 80">
+<!-- Background track -->
+<circle class="text-outline-variant/30" cx="40" cy="40" fill="none" r="34" stroke="currentColor" stroke-width="3"></circle>
+<!-- Active alignment arc (~65% aligned) -->
+<circle class="text-secondary-fixed-dim transition-all duration-300" cx="40" cy="40" fill="none" r="34" stroke="currentColor" stroke-dasharray="213.6" stroke-dashoffset="75" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<!-- Core Shutter Button ("Not ready" amber state awaiting alignment) -->
+<button aria-label="Capture product photo" class="absolute w-[60px] h-[60px] rounded-full bg-surface-container-lowest/15 border-2 border-secondary-container flex items-center justify-center backdrop-blur-sm active:scale-90 transition-transform shadow-lg group" type="button">
+<div class="w-[46px] h-[46px] rounded-full bg-secondary-fixed-dim/90 flex items-center justify-center group-hover:bg-secondary-container transition-colors">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="hourglass_top">hourglass_top</span>
+</div>
+</button>
+</div>
+<!-- Right Item: Voice Assistance Mic (Vernacular dialect query) -->
+<button aria-label="Ask Voice Coach in Dialect" class="flex flex-col items-center gap-1 group active:scale-95 transition-transform" type="button">
+<div class="w-12 h-12 rounded-full bg-primary-container border-2 border-primary-fixed-dim/50 flex items-center justify-center shadow-lg shadow-primary-container/40 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-surface text-[24px]" data-icon="mic" style="font-variation-settings: 'FILL' 1;">mic</span>
+</div>
+<span class="font-label-sm text-[10px] text-secondary-fixed font-bold">बोलें / Speak</span>
+</button>
+</div>
+<!-- Manual Trigger Footnote (Artisan override safeguard) -->
+<div class="mt-4 flex items-center justify-center">
+<button class="text-surface-container-high/70 hover:text-surface font-label-sm text-[11px] underline underline-offset-4 flex items-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]" data-icon="touch_app">touch_app</span>
+<span>मैन्युअल फोटो लें · Capture Manually</span>
+</button>
+</div>
+<!-- Institutional Identity Anchor Strip (SIH 2026 Mandate) -->
+<div class="mt-3.5 w-full flex items-center justify-between border-t border-outline/30 pt-2 px-1">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+<span class="font-label-sm text-[10px] text-surface-container-high/60 tracking-wider">SIH 2026 · PS 90</span>
+</div>
+<span class="font-label-sm text-[10px] text-surface-container-high/60">KarigarConnect AI Assistant</span>
+</div>
+</section>
+<!-- Footer Decorative Gradient Strip (Terracotta to Ochre) -->
+<div class="h-1.5 w-full bg-gradient-to-r from-primary-container via-secondary to-secondary-container relative z-40"></div>
+</main>
+</body></html>
